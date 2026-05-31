@@ -7,17 +7,10 @@
     <div class="row g-4 align-items-center">
         <div class="col-lg-6">
             <div class="card product-card border-0 shadow-lg overflow-hidden">
-                @if($product->name == 'Classic White Shirt')
-                    <img src="{{ asset('images/products/Classic White Shirt.webp') }}" class="img-fluid rounded product-detail-image">
-                @elseif($product->name == 'Blue Denim Jeans')
-                    <img src="{{ asset('images/products/Blue Denim Jeans.jpg') }}" class="img-fluid rounded product-detail-image">
-                @elseif($product->name == 'Leather Wallet')
-                    <img src="{{ asset('images/products/Leather Wallet.jpg') }}" class="img-fluid rounded product-detail-image">
-                @elseif($product->name == 'Running Sneakers')
-                    <img src="{{ asset('images/products/Running Sneakers.webp') }}" class="img-fluid rounded product-detail-image">
-                @elseif($product->name == 'Smartwatch Series 5')
-                    <img src="{{ asset('images/products/Smartwatch Series 5.webp') }}" class="img-fluid rounded product-detail-image">
-                @endif
+                
+                <img src="{{ asset('images/products/' . $product->image) }}"
+                     class="img-fluid rounded product-detail-image"
+                     alt="{{ $product->name }}">
             </div>
         </div>
         <div class="col-lg-6">

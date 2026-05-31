@@ -26,4 +26,14 @@ class PageController extends Controller
 
         return view('detail', compact('product'));
     }
+
+    public function promo()
+    {
+         return view('promo');
+    }
+
+    public function tentang()
+    {
+        return view('tentang');
+    }
 }

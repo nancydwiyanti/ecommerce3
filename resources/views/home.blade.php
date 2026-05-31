@@ -25,20 +25,14 @@
         @forelse($products as $product)
             <div class="col-md-6 col-xl-3">
                 <div class="card product-card h-100 content-card">
-                  @if($product->name == 'Classic White Shirt')
-                    <img src="{{ asset('images/products/Classic White Shirt.webp') }}" class="card-img-top">
-                  @elseif($product->name == 'Blue Denim Jeans')
-                    <img src="{{ asset('images/products/Blue Denim Jeans.jpg') }}" class="card-img-top">
-                  @elseif($product->name == 'Leather Wallet')
-                    <img src="{{ asset('images/products/Leather Wallet.jpg') }}" class="card-img-top">
-                  @elseif($product->name == 'Running Sneakers')
-                    <img src="{{ asset('images/products/Running Sneakers.webp') }}" class="card-img-top">
-                  @elseif($product->name == 'Smartwatch Series 5')
-                    <img src="{{ asset('images/products/Smartwatch Series 5.webp') }}" class="card-img-top">
-                  @endif
+                  <img src="{{ asset('images/products/' . $product->image) }}"
+                        class="card-img-top product-image"
+                        alt="{{ $product->name }}">
+
                     <div class="card-body">
                         <h5 class="card-title">{{ $product->name }}</h5>
                         <p class="card-text text-secondary">{{ Str::limit($product->description, 72) }}</p>
+                        
                         <div class="d-flex justify-content-between align-items-center mt-4">
                             <span class="fw-bold text-primary">Rp {{ number_format($product->price, 0, ',', '.') }}</span>
                             <a href="{{ route('product.detail', $product->id) }}" class="btn btn-sm btn-primary">Detail</a>

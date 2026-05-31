@@ -6,8 +6,10 @@
 <div class="container py-5">
     <div class="d-flex flex-column flex-md-row justify-content-between align-items-start mb-4 gap-3">
         <div>
-            <h1 class="fw-bold">Shop</h1>
-            <p class="text-secondary mb-0">Temukan koleksi produk kami dengan pengalaman belanja elegan.</p>
+            <h1 class="shop-title">Koleksi Premium</h1>
+                <p class="shop-subtitle">
+                    Temukan fashion pilihan dengan kualitas terbaik dan desain elegan untuk setiap gaya hidup.
+                </p>
         </div>
         @auth
             <a href="{{ route('admin.dashboard') }}" class="btn btn-outline-secondary">Admin Dashboard</a>
@@ -17,10 +19,12 @@
     <div class="row g-4">
         @forelse($products as $product)
             <div class="col-md-6 col-xl-4">
-                <div class="card product-card h-100 content-card">
-                    <img src="https://via.placeholder.com/700x420?text={{ urlencode($product->name) }}" class="card-img-top rounded-4" alt="{{ $product->name }}">
+                <div class="card product-card h-100 border-0">
+                    <img src="{{ asset('images/products/' . $product->image) }}"        class="card-img-top product-image" 
+                    alt="{{ $product->name }}">
                     <div class="card-body d-flex flex-column">
                         <h5 class="card-title">{{ $product->name }}</h5>
+                        <p>{{ $product->image }}</p>
                         <p class="card-text text-secondary">{{ Str::limit($product->description, 90) }}</p>
                         <div class="mt-auto">
                             <div class="d-flex justify-content-between align-items-center mb-3">
